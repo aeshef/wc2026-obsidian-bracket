@@ -9,6 +9,16 @@ No app, no spreadsheet formulas — just markdown tables + [Dataview](https://gi
 - 12 groups × 4 teams, 48-team format
 - Auto standings (points, GD, GF, mini-league tiebreakers)
 - Best 8 third-place teams → Round of 32 assignment
+- Full knockout tree with dual labels (FIFA + fractional):
+
+  | Stage | Matches | Also known as |
+  |-------|--------:|---------------|
+  | Round of 32 | 16 | 1/16 finals |
+  | Round of 16 | 8 | **1/8 finals** |
+  | Quarter-finals | 4 | 1/4 finals |
+  | Semi-finals | 2 | 1/2 finals |
+  | Final | 1 | — |
+
 - Knockout bracket resolves winners through the final
 - Penalty shootouts: `1:1 (home)` or `1:1 (away)`
 - Everything lives in plain `.md` — easy to sync, diff, and share
@@ -23,7 +33,7 @@ No app, no spreadsheet formulas — just markdown tables + [Dataview](https://gi
 ### 1. Get the files
 
 ```bash
-git clone https://github.com/YOUR_USER/wc2026-obsidian-bracket.git
+git clone https://github.com/aeshef/wc2026-obsidian-bracket.git
 ```
 
 Or download and unzip the repo.

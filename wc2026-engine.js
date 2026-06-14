@@ -2,6 +2,18 @@
 
 const MATCH_ID_RE = /^([A-L]\d|R32-\d{2}|R16-\d{2}|QF-\d{2}|SF-\d{2}|TP-01|F-01)$/;
 
+// FIFA names + fractional labels (EU/RU convention for 48-team format)
+const STAGE_LABELS = {
+  round32: "Round of 32 (1/16 finals)",
+  round16: "Round of 16 (1/8 finals)",
+  quarterfinals: "Quarter-finals (1/4 finals)",
+  semifinals: "Semi-finals (1/2 finals)",
+  thirdPlace: "Third place",
+  final: "Final",
+};
+
+const STAGE_ORDER = ["round32", "round16", "quarterfinals", "semifinals", "thirdPlace", "final"];
+
 function parseScoreText(text) {
   if (text == null) return null;
   let raw = String(text).trim();
@@ -298,16 +310,7 @@ function createWc2026Engine(structure, scoresRaw) {
     const resolved = {};
     const { assignments } = tpState();
 
-    const stages = [
-      ["round32", "Round of 32"],
-      ["round16", "Round of 16"],
-      ["quarterfinals", "Quarter-finals"],
-      ["semifinals", "Semi-finals"],
-      ["thirdPlace", "Third place"],
-      ["final", "Final"],
-    ];
-
-    for (const [key] of stages) {
+    for (const key of STAGE_ORDER) {
       for (const m of structure.knockout[key] || []) {
         let home = resolveRef(m.homeRef, winners, losers);
         let away = resolveRef(m.awayRef, winners, losers);
@@ -485,12 +488,9 @@ function renderScoresHelper(dv, wc, scoresMd) {
   }
 
   dv.header(3, "Upcoming pairings — enter scores in the tables below");
-  renderKnockoutList(dv, wc, "round32", "Round of 32");
-  renderKnockoutList(dv, wc, "round16", "Round of 16");
-  renderKnockoutList(dv, wc, "quarterfinals", "Quarter-finals");
-  renderKnockoutList(dv, wc, "semifinals", "Semi-finals");
-  renderKnockoutList(dv, wc, "thirdPlace", "Third place");
-  renderKnockoutList(dv, wc, "final", "Final");
+  for (const key of STAGE_ORDER) {
+    renderKnockoutList(dv, wc, key, STAGE_LABELS[key]);
+  }
 
   const final = wc.resolveKnockout()["F-01"];
   if (final?.winner) {

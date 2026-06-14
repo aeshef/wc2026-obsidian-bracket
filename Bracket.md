@@ -38,7 +38,7 @@ if (!scoresMd) return;
 
 const engineSrc = await mustLoad(`${BASE}/wc2026-engine.js`);
 if (!engineSrc) return;
-const wcLib = (0, eval)(`${engineSrc}; ({ createWc2026Engine, parseScoresFromMarkdown, renderKnockoutListWithWinners })`);
+const wcLib = (0, eval)(`${engineSrc}; ({ createWc2026Engine, parseScoresFromMarkdown, renderKnockoutListWithWinners, STAGE_ORDER, STAGE_LABELS })`);
 const scoresRaw = wcLib.parseScoresFromMarkdown(scoresMd);
 const wc = wcLib.createWc2026Engine(structure, scoresRaw);
 const { filled, total } = wc.countFilled();
@@ -104,15 +104,8 @@ if (thirds.length === 0) {
 
 dv.header(2, "Knockout");
 
-for (const [key, label] of [
-  ["round32", "Round of 32"],
-  ["round16", "Round of 16"],
-  ["quarterfinals", "Quarter-finals"],
-  ["semifinals", "Semi-finals"],
-  ["thirdPlace", "Third place"],
-  ["final", "Final"],
-]) {
-  wcLib.renderKnockoutListWithWinners(dv, wc, key, label);
+for (const key of wcLib.STAGE_ORDER) {
+  wcLib.renderKnockoutListWithWinners(dv, wc, key, wcLib.STAGE_LABELS[key]);
 }
 
 const resolved = wc.resolveKnockout();

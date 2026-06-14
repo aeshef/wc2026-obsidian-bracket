@@ -173,7 +173,7 @@ try {
 
 > [!note] Team names for each pairing appear in **Upcoming pairings** above. Here you only need the match ID and score.
 
-### Round of 32
+### Round of 32 (1/16 finals)
 
 | Match  | Score |
 | :----- | :---: |
@@ -194,7 +194,7 @@ try {
 | R32-15 |   —   |
 | R32-16 |   —   |
 
-### Round of 16
+### Round of 16 (1/8 finals)
 
 | Match  | Score |
 | :----- | :---: |
@@ -207,7 +207,7 @@ try {
 | R16-07 |   —   |
 | R16-08 |   —   |
 
-### Quarter-finals
+### Quarter-finals (1/4 finals)
 
 | Match | Score |
 | :---- | :---: |
@@ -216,7 +216,7 @@ try {
 | QF-03 |   —   |
 | QF-04 |   —   |
 
-### Semi-finals
+### Semi-finals (1/2 finals)
 
 | Match | Score |
 | :---- | :---: |
