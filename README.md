@@ -21,6 +21,7 @@ No app, no spreadsheet formulas — just markdown tables + [Dataview](https://gi
 
 - Knockout bracket resolves winners through the final
 - Penalty shootouts: `1:1 (home)` or `1:1 (away)`
+- Optional comparison view against real match results
 - Everything lives in plain `.md` — easy to sync, diff, and share
 
 ## Requirements
@@ -47,12 +48,15 @@ YourVault/
   Football/
     wc2026-obsidian-bracket/
       Bracket.md
+      Comparison.md
       Scores.md
+      actual-results.example.json
+      scripts/
       wc2026-engine.js
       wc2026-structure.json
 ```
 
-All four files must stay in the **same folder**.
+The markdown/JSON files must stay in the **same folder**. The optional fetch script stays in `scripts/`.
 
 ### 3. Enable Dataview
 
@@ -75,6 +79,37 @@ After editing scores, save the file (or switch notes) to refresh the Dataview bl
 | Knockout match | Scroll to **Upcoming pairings** in `Scores.md` to see team names, then fill the knockout tables below |
 | Draw in knockout | `1:1 (home)` or `1:1 (away)` |
 | Full bracket view | Open `Bracket.md` |
+| Compare with real results | Generate `actual-results.json`, then open `Comparison.md` |
+
+## Compare predictions with real results
+
+`Comparison.md` compares predictions with `actual-results.json`:
+
+- 🟩 exact score
+- 🟨 correct outcome
+- 🟥 wrong outcome
+- ⬜ no prediction
+
+### Fetch from football-data.org
+
+Get a free token from [football-data.org](https://www.football-data.org/client/register), then:
+
+```bash
+export FOOTBALL_DATA_TOKEN="your_token"
+python3 scripts/fetch_actual_scores.py
+```
+
+Tokens are read from environment variables only. Do not put them in notes.
+
+### Manual results
+
+```bash
+cp actual-results.example.json actual-results.manual.json
+# edit actual-results.manual.json
+python3 scripts/fetch_actual_scores.py --provider manual
+```
+
+`actual-results.json`, `actual-results.manual.json`, and `.env` are ignored by git.
 
 ## File overview
 
@@ -82,6 +117,9 @@ After editing scores, save the file (or switch notes) to refresh the Dataview bl
 |------|---------|
 | `Scores.md` | **Input** — all scores + auto-generated knockout pairings |
 | `Bracket.md` | **Output** — group tables, third-place list, full bracket |
+| `Comparison.md` | **Optional output** — score predictions against actual results |
+| `actual-results.example.json` | Manual results template |
+| `scripts/fetch_actual_scores.py` | Optional local fetcher for actual scores |
 | `wc2026-structure.json` | Teams, groups, knockout tree, third-place slot mapping |
 | `wc2026-engine.js` | Bracket logic (loaded by DataviewJS) |
 

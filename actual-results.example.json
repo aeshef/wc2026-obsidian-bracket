@@ -1,0 +1,14 @@
+{
+  "source": "manual-example",
+  "updatedAt": null,
+  "matches": {
+    "A1": { "home": 2, "away": 0 },
+    "A2": [1, 1]
+  },
+  "unmatched": [],
+  "notes": [
+    "Copy this file to actual-results.manual.json for manual input.",
+    "Run: python3 scripts/fetch_actual_scores.py --provider manual",
+    "actual-results.json and actual-results.manual.json are ignored by git."
+  ]
+}

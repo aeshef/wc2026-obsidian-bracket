@@ -1,2 +1,7 @@
 .DS_Store
 .obsidian/
+.env
+actual-results.json
+actual-results.manual.json
+__pycache__/
+*.pyc
