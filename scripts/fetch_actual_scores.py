@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import re
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -58,7 +59,10 @@ def now_iso() -> str:
 def norm_name(value: str | None) -> str:
     if not value:
         return ""
-    value = value.lower().strip().replace("&", " and ")
+    value = value.lower().strip()
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    value = value.replace("&", " and ")
     value = re.sub(r"[^a-z0-9]+", " ", value, flags=re.IGNORECASE).strip()
     value = re.sub(r"\s+", " ", value)
     return ALIASES.get(value, value)
